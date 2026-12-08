@@ -1,0 +1,192 @@
+/* The look of Tacit CSS (which django-consensus used), cut down to what we use. */
+
+:root {
+  --text: #1a1919;
+  --muted: #6b6b6b;
+  --line: #dcdcdc;
+  --link: #275a90;
+  --confused: #e8710a;
+  --confused-text: #c45a00; /* darker, so text on or in it stays readable */
+  --present: #b5b5b5;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+button,
+input {
+  font-family: system-ui, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--text);
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 36px;
+  text-align: center;
+}
+
+main {
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+h1 {
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1.2;
+  margin: 72px 0 18px;
+}
+
+p,
+form {
+  margin-bottom: 30px;
+}
+
+b {
+  font-weight: 600;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button,
+input {
+  border-radius: 4px;
+  margin-bottom: 18px;
+}
+
+button {
+  border: 0;
+  background: #f2f2f2;
+  padding: 6px 23px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #d9d9d9;
+}
+
+input {
+  border: 1px solid #595959;
+  padding: 5px 6px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+.muted,
+.muted a {
+  color: var(--muted);
+}
+
+/* Rows of "label | link box", with labels and boxes lined up. */
+.links {
+  display: inline-grid;
+  grid-template-columns: auto auto;
+  gap: 8px 12px;
+  align-items: center;
+  text-align: left;
+}
+
+/* A link shown as text in a box, with a copy button joined on the right. */
+.link-box {
+  display: flex;
+  width: 24em;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.link-box span {
+  flex: 1;
+  padding: 0.2em 0.7em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.link-box button {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0 0.7em;
+  border-left: 1px solid var(--line);
+  border-radius: 0;
+  background: #f7f7f7;
+  color: var(--muted);
+}
+
+.link-box button:hover {
+  background: #ececec;
+  color: var(--text);
+}
+
+@media (max-width: 600px) {
+  .links {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .link-box {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+}
+
+/* Teacher page */
+
+.count {
+  font-size: 28px;
+  margin: 48px 0 12px;
+}
+
+.count #confused {
+  color: var(--confused-text);
+}
+
+#graph {
+  display: block;
+  width: 100%;
+  height: 260px;
+  margin-bottom: 30px;
+  font-size: 12px;
+}
+
+#graph text {
+  fill: var(--muted);
+}
+
+/* Student page */
+
+#toggle {
+  font-size: 25px;
+  padding: 0.6em 1.4em;
+}
+
+#toggle[aria-pressed="true"] {
+  background: var(--confused-text);
+  color: white;
+}
+
+#toggle[aria-pressed="true"]:hover {
+  background: #a34b00;
+}

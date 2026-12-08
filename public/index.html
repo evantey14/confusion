@@ -1,0 +1,33 @@
+<!doctype html>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Confusion</title>
+<link rel="stylesheet" href="/style.css" />
+
+<main>
+  <h1>Enter room name</h1>
+  <form id="create">
+    <input name="name" type="text" maxlength="100" placeholder="Physics 101" required /><br />
+    <button>Create room</button>
+  </form>
+  <p id="error"></p>
+</main>
+<footer class="muted">
+  Made by <a href="https://github.com/evantey14/">@evantey14</a> with inspiration from
+  <a href="https://github.com/jynnie">@jynnie</a>, <a href="https://github.com/kelvin-lu">@kelvin-lu</a>,
+  <a href="https://github.com/mlarash/">@mlarash</a>, and Hoang Nguyen.
+</footer>
+
+<script>
+  document.getElementById("create").onsubmit = async (e) => {
+    e.preventDefault();
+    const res = await fetch("/api/rooms", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: e.target.name.value }),
+    });
+    const room = await res.json();
+    if (!res.ok) return (document.getElementById("error").textContent = room.error);
+    location.href = "/t/" + room.teacherCode;
+  };
+</script>
