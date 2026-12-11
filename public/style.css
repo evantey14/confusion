@@ -202,3 +202,19 @@ main.centered {
 main.centered h1 {
   margin-top: 0;
 }
+
+/* Footer: quiet fine print, like proset's. Links match the gray text; the underline marks them. */
+
+footer {
+  font-size: 16px;
+  color: #767676;
+}
+
+footer a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+footer a:hover {
+  color: black;
+}
